@@ -7,7 +7,8 @@ import { Reveal } from "./Reveal";
 const statement = "Cuidar do visual não é vaidade. É dizer quem você é antes de abrir a boca.";
 
 function Word({ word, range, progress }: { word: string; range: [number, number]; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, range, [0.14, 1]);
+  const reduce = useReducedMotion();
+  const opacity = useTransform(progress, range, [reduce ? 1 : 0.14, 1]);
   const accent = word.startsWith("quem") || word.startsWith("você");
   return (
     <span className="relative mr-[0.22em] inline-block">
@@ -26,7 +27,6 @@ const principles = [
 
 export function About() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = statement.split(" ");
 
@@ -41,13 +41,9 @@ export function About() {
         <div ref={ref}>
           <p className="sr-only">{statement}</p>
           <p aria-hidden="true" className="font-display text-[11vw] leading-[0.98] tracking-[-0.04em] md:text-[6.4vw] xl:text-[92px]">
-            {words.map((w, i) =>
-              reduce ? (
-                <span key={i} className="mr-[0.22em] inline-block">{w}</span>
-              ) : (
-                <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
-              ),
-            )}
+            {words.map((w, i) => (
+              <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
+            ))}
           </p>
         </div>
 

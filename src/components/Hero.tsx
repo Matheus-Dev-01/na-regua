@@ -8,16 +8,18 @@ import { useShop } from "./ShopProvider";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+// Os estados inicial e final não dependem de "reduzir movimento": o servidor não sabe
+// essa preferência. Quem respeita a preferência é o <MotionConfig reducedMotion="user">,
+// que pula direto para o estado final.
 function Letters({ text, delay, className }: { text: string; delay: number; className?: string }) {
-  const reduce = useReducedMotion();
   return (
     <span className={`inline-block overflow-hidden whitespace-nowrap align-bottom ${className ?? ""}`} aria-hidden="true">
       {text.split("").map((ch, i) => (
         <motion.span
           key={i}
           className="inline-block"
-          initial={reduce ? { opacity: 0 } : { y: "105%", rotate: 6 }}
-          animate={reduce ? { opacity: 1 } : { y: "0%", rotate: 0 }}
+          initial={{ y: "105%", rotate: 6 }}
+          animate={{ y: "0%", rotate: 0 }}
           transition={{ duration: 1.1, delay: delay + i * 0.035, ease }}
         >
           {ch === " " ? " " : ch}

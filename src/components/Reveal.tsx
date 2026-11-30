@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 
 /** Faz o conteúdo surgir quando entra na tela. */
 export function Reveal({
@@ -16,12 +16,11 @@ export function Reveal({
   className?: string;
   as?: "div" | "li" | "p" | "h2" | "span";
 }) {
-  const reduce = useReducedMotion();
   const Comp = motion[as];
   return (
     <Comp
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
@@ -41,12 +40,11 @@ export function SplitTitle({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
   const words = text.split(" ");
   const word = {
-    hidden: reduce ? { opacity: 0 } : { y: "110%" },
+    hidden: { y: "110%" },
     show: (i: number) => ({
-      ...(reduce ? { opacity: 1 } : { y: "0%" }),
+      y: "0%",
       transition: { duration: 1, delay: delay + i * 0.07, ease: [0.16, 1, 0.3, 1] as const },
     }),
   };
